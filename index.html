@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Land Calculator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: sans-serif;
+            background: #f2f2f2;
+        }
+
+        .main-box {
+            width: 95%;
+            max-width: 380px;
+            margin: auto;
+            margin-top: 10px;
+            background: white;
+            border-radius: 15px;
+            padding: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .row {
+            text-align: center;
+            margin: 6px 0;
+        }
+
+        input {
+            width: 60px;
+            padding: 6px;
+            margin: 3px;
+            text-align: center;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        /* LAND AREA */
+        .land-box {
+            margin-top: 15px;
+            height: 200px;
+            position: relative;
+            perspective: 600px;
+        }
+
+        .land-shape {
+            position: absolute;
+            top: 30%;
+            left: 25%;
+            width: 50%;
+            height: 40%;
+            transform: rotateX(45deg);
+
+            background: linear-gradient(135deg, #2e7d32, #66bb6a);
+            border: 2px solid #1b5e20;
+            border-radius: 6px;
+
+            box-shadow: 
+                0 15px 25px rgba(0,0,0,0.4),
+                inset 0 0 15px rgba(0,0,0,0.3);
+        }
+
+        /* LENGTH */
+        .length-line {
+            position: absolute;
+            top: 15%;
+            left: 25%;
+            width: 50%;
+            text-align: center;
+            color: red;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        /* WIDTH */
+        .width-line {
+            position: absolute;
+            top: 30%;
+            left: 5%;
+            height: 40%;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            color: green;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        /* OUTPUT */
+        .output-box {
+            margin-top: 15px;
+            border: 2px solid black;
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .result {
+            font-size: 20px;
+            color: green;
+            font-weight: bold;
+        }
+
+        .katha {
+            font-size: 16px;
+            color: #333;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="main-box">
+
+    <!-- INPUT -->
+    <div class="row">
+        L:
+        <input type="number" id="l_ft" placeholder="ft" oninput="calculate()">
+        <input type="number" id="l_in" placeholder="in" oninput="calculate()">
+    </div>
+
+    <div class="row">
+        W:
+        <input type="number" id="w_ft" placeholder="ft" oninput="calculate()">
+        <input type="number" id="w_in" placeholder="in" oninput="calculate()">
+    </div>
+
+    <!-- LAND -->
+    <div class="land-box">
+        <div class="length-line" id="lengthText">← →</div>
+        <div class="width-line" id="widthText">↑ ↓</div>
+        <div class="land-shape" id="shape"></div>
+    </div>
+
+    <!-- OUTPUT -->
+    <div class="output-box">
+        <div id="result" class="result">0 sqft</div>
+        <div id="katha" class="katha">0 katha</div>
+    </div>
+
+</div>
+
+<script>
+function calculate() {
+
+    let l_ft = Number(document.getElementById("l_ft").value) || 0;
+    let l_in = Number(document.getElementById("l_in").value) || 0;
+
+    let w_ft = Number(document.getElementById("w_ft").value) || 0;
+    let w_in = Number(document.getElementById("w_in").value) || 0;
+
+    let length = l_ft + (l_in / 12);
+    let width = w_ft + (w_in / 12);
+
+    let area = length * width;
+
+    // 📐 SQFT
+    document.getElementById("result").innerText =
+        area.toFixed(2) + " sqft";
+
+    // 🧮 KATHA (1 Katha = 720 sqft approx)
+    let katha = area / 720;
+
+    document.getElementById("katha").innerText =
+        katha.toFixed(3) + " katha";
+
+    // DIMENSIONS
+    document.getElementById("lengthText").innerText =
+        "← " + length.toFixed(2) + " ft →";
+
+    document.getElementById("widthText").innerText =
+        "↑ " + width.toFixed(2) + " ft ↓";
+
+    // SHAPE SCALE
+    let shape = document.getElementById("shape");
+
+    let scaleL = Math.min(length * 5, 80);
+    let scaleW = Math.min(width * 5, 80);
+
+    shape.style.width = scaleL + "%";
+    shape.style.height = scaleW + "%";
+}
+</script>
+
+</body>
+</html>
